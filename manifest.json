@@ -1,0 +1,12 @@
+{
+  "name": "EC Grün-Weiß Kegelclub Niederwinkling",
+  "short_name": "GW Kegelclub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07160b",
+  "theme_color": "#1FA62B",
+  "icons": [
+    { "src": "img/icon192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

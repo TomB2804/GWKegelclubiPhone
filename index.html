@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GW Kegelclub">
+<meta name="theme-color" content="#1FA62B">
+<title>EC Grün-Weiß Kegelclub Niederwinkling</title>
+<link rel="apple-touch-icon" href="img/apple180.png">
+<link rel="icon" href="img/icon192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg:#07160b; --card:#10261a; --card2:#183a24; --ours:#1e5c2a; --green:#2dd82d; --head:#1fa62b;
+          --muted:#9db8a4; --text:#eff7f0; --win:#66e07a; --loss:#ff7a6e; --draw:#ffd166; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:15px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:8px;
+           padding:calc(env(safe-area-inset-top) + 10px) 12px 12px; background:linear-gradient(180deg,var(--head),#0d3a17); }
+  header .btn { width:40px; font-size:22px; color:#fff; background:none; border:0; padding:4px; cursor:pointer; }
+  header .t { flex:1; text-align:center; }
+  header .t b { display:block; font-size:17px; } header .t small { opacity:.85; font-size:12px; }
+  header img { width:42px; height:42px; cursor:pointer; }
+  main { padding:6px 12px calc(env(safe-area-inset-bottom) + 30px); max-width:720px; margin:0 auto; }
+  h2 { color:var(--green); font-size:16px; margin:18px 2px 8px; }
+  .card { background:var(--card); border-radius:12px; padding:12px 14px; margin-bottom:8px; }
+  .row { display:flex; align-items:center; gap:10px; background:var(--card); border-radius:12px; padding:12px 14px; margin-bottom:7px; cursor:pointer; }
+  .row .ic { width:34px; text-align:center; font-size:22px; }
+  .row .tx { flex:1; } .row .tx b { display:block; } .row .tx span { color:var(--muted); font-size:13px; white-space:pre-line; }
+  .row .ar { color:var(--green); font-size:22px; }
+  .pl { width:46px; text-align:center; font-size:22px; font-weight:700; color:var(--green); }
+  .note { color:var(--muted); font-size:12.5px; margin:6px 4px; }
+  .muted { color:var(--muted); }
+  .game .top { color:var(--muted); font-size:12px; }
+  .game .line { display:flex; align-items:center; }
+  .game .names { flex:1; } .game .names div { font-size:15px; }
+  .ours { color:var(--green); font-weight:700; }
+  .res { font-weight:700; text-align:right; font-size:17px; line-height:1.25; }
+  .tag { font-size:11px; font-weight:700; color:var(--green); }
+  .tbl { overflow-x:auto; background:var(--card); border-radius:12px; margin-bottom:10px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th { background:var(--card2); color:var(--green); padding:8px 6px; text-align:center; white-space:nowrap; }
+  td { padding:8px 6px; text-align:center; border-top:1px solid #1b3326; white-space:nowrap; }
+  td.l, th.l { text-align:left; white-space:normal; min-width:140px; }
+  tr.hl td { background:var(--ours); }
+  tr.click { cursor:pointer; }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:8px; }
+  .chip { flex:none; padding:7px 12px; border-radius:16px; background:var(--card2); color:var(--text); border:0; font-size:13px; }
+  .chip.on { background:var(--green); color:var(--bg); font-weight:700; }
+  .logo { display:block; width:78%; max-width:360px; margin:8px auto 2px; }
+  .stand { text-align:center; color:var(--muted); font-size:12px; margin-bottom:6px; }
+  a { color:var(--green); }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:flex-end; z-index:20; }
+  .sheet { background:#0f2418; width:100%; max-width:720px; margin:0 auto; border-radius:16px 16px 0 0;
+           padding:16px 16px calc(env(safe-area-inset-bottom) + 16px); max-height:85vh; overflow:auto; }
+  .sheet h3 { margin:0 0 8px; } .sheet pre { white-space:pre-wrap; font:14px/1.45 inherit; margin:0 0 12px; }
+  .sheet button { display:block; width:100%; margin-top:8px; padding:12px; border-radius:10px; border:0;
+                  background:var(--card2); color:var(--text); font-size:15px; text-align:left; }
+  .sheet button.close { background:none; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <button class="btn" id="left" aria-label="Info">ⓘ</button>
+  <div class="t"><b id="title">EC Grün-Weiß</b><small id="sub">Kegelclub Niederwinkling</small></div>
+  <img src="img/badge.png" alt="Logo" onclick="go('#info')">
+</header>
+<main id="app"><p class="note">Lade …</p></main>
+
+<script>
+const APP = { name: 'EC Grün-Weiß Kegelclub Niederwinkling', version: '1.0', date: '20.12.2026',
+              author: 'Thomas Brunner (TomB2804)', web: 'https://bskv.sportwinner.de/' };
+let S = null;   // Datenstand
+
+// ------------------------------------------------------------ Daten einlesen (gleiches Format wie Android-App)
+const ours = s => (s || '').toLowerCase().includes('niederwinkling');
+const num = s => { const v = parseFloat(String(s).replace(',', '.')); return isNaN(v) ? null : v; };
+function split(s) {
+  const p = String(s).split(' | ');
+  if (p.length >= 2) return [p[0].trim(), p[1].trim()];
+  const m = String(s).match(/\s+(Männer|Frauen|Sen [A-D] [mw]|U\d{2} [mw]|DON)$/);
+  return m ? [s.slice(0, m.index).trim(), m[1]] : [String(s).trim(), ''];
+}
+function parse(j) {
+  const leagues = (j.leagues || []).map(l => {
+    const short = l.name.includes(' - ') ? l.name.split(' - ').slice(1).join(' - ') : l.name;
+    const tabelle = (l.tabelle || []).filter(c => c.length >= 5 && /^\d+$/.test(String(c[0]).trim())).map(c => ({
+      platz: +c[0], team: split(c[1])[0], sp: c[2], tp: c[3], mp: c[4], heim: c[6] || '', ausw: c[9] || '' }));
+    const spiele = []; let st = '';
+    (l.spielplan || []).forEach(c => {
+      if (c.length === 1 || String(c[0]).includes('Spieltag')) { st = String(c[0]).split('.')[0].trim(); return; }
+      if (c.length < 5 || !/^\d+$/.test(String(c[0]).trim())) return;
+      const d = (c[1].match(/\d{1,2}\.\d{1,2}\.\d{4}/) || [''])[0];
+      const z = (c[1].match(/\d{1,2}:\d{2}/) || [''])[0];
+      const wd = (c[1].match(/^([A-Za-z]{2})\./) || ['', ''])[1];
+      const e = String(c[4]).trim();
+      const m = e.match(/^(\d+(?:[,.]\d+)?)\s*:\s*(\d+(?:[,.]\d+)?)$/);
+      const [dd, mm, yy] = d.split('.'); const [hh, mi] = (z || '12:00').split(':');
+      spiele.push({ nr: c[0], st, wd, datum: d, zeit: z, heim: c[2].trim(), gast: c[3].trim(), erg: e,
+        mpH: m ? m[1] : '', mpG: m ? m[2] : '', liga: short,
+        time: d ? new Date(+yy, +mm - 1, +dd, +hh, +mi).getTime() : 0 });
+    });
+    const bahnen = []; let team = '';
+    (l.bahnen || []).forEach(c => {
+      if (c.length === 1) { team = c[0].trim(); return; }
+      if (c.length < 2 || !team) return;
+      const L = c[0].split('\n').map(x => x.trim()).filter(Boolean), R = c[1].split('\n').map(x => x.trim()).filter(Boolean);
+      const v = k => ((L.find(x => x.startsWith(k)) || '').split(':').slice(1).join(':')).trim();
+      bahnen.push({ team, name: L[0] || '', tag: v('Spieltag'), zeit: v('Spielzeit'), bahn: v('Spielt auf Bahn'), adr: R[0] || '', kontakt: R.slice(1) });
+      team = '';
+    });
+    return { name: l.name, short, tabelle, spiele, bahnen };
+  });
+  const club = ((j.club || {}).schnitt || []).filter(c => c.length >= 13).map(c => {
+    const [n, k] = split(c[1]);
+    return { name: n, kl: k, sp: +c[3] || 0, avg: num(c[4]) || 0, mp: c[5], hSp: c[6], hAvg: c[7], hMp: c[8], aSp: c[9], aAvg: c[10], aMp: c[11], best: c[12] };
+  });
+  const teams = [];
+  leagues.forEach(l => l.tabelle.filter(r => ours(r.team)).forEach(r => {
+    const nr = (r.team.match(/(G?\d+)$/) || ['', ''])[1];
+    const label = { '1': '1. Mannschaft', '2': '2. Mannschaft', '3': '3. Mannschaft', 'G1': 'Gemischt 1', 'G2': 'Gemischt 2' }[nr] || r.team;
+    const key = nr.startsWith('G') ? 10 + (+nr.slice(1)) : (+nr || 9);
+    teams.push({ name: r.team, label, key, league: l, row: r,
+      games: l.spiele.filter(g => g.heim === r.team || g.gast === r.team) });
+  }));
+  teams.sort((a, b) => a.key - b.key);
+  const allBahnen = leagues.flatMap(l => l.bahnen);
+  return { leagues, club, teams, stand: j.stand, bahnFor: t => allBahnen.find(b => b.team === t),
+    games: () => teams.flatMap(t => t.games).filter((g, i, a) => a.findIndex(x => x.liga + x.nr === g.liga + g.nr) === i).sort((a, b) => a.time - b.time) };
+}
+
+// ------------------------------------------------------------ Hilfen
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const avg = d => d ? d.toFixed(1).replace('.', ',') : '–';
+const played = g => g.mpH !== '' && g.mpG !== '';
+const verlegt = g => /verlegt/i.test(g.erg);
+const day = g => [g.wd, g.datum].filter(Boolean).join(' ') + (g.zeit ? ' · ' + g.zeit + ' Uhr' : '');
+function resClass(g) {
+  const h = num(g.mpH), a = num(g.mpG); if (h === null) return 'muted';
+  const d = ours(g.heim) ? h - a : a - h; return d > 0 ? 'win' : d < 0 ? 'loss' : 'draw';
+}
+const color = c => ({ win: 'var(--win)', loss: 'var(--loss)', draw: 'var(--draw)', muted: 'var(--muted)' }[c]);
+function go(h) { location.hash = h; }
+function head(title, sub, back) {
+  $('#title').textContent = title; $('#sub').textContent = sub || '';
+  const b = $('#left'); b.textContent = back ? '←' : 'ⓘ';
+  b.onclick = () => back ? history.back() : go('#info');
+  window.scrollTo(0, 0);
+}
+function row(ic, title, sub, onclick) {
+  const id = 'r' + Math.random().toString(36).slice(2);
+  setTimeout(() => { const e = document.getElementById(id); if (e) e.onclick = onclick; });
+  return `<div class="row" id="${id}"><div class="ic">${ic}</div><div class="tx"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div><div class="ar">›</div></div>`;
+}
+function gameCard(g) {
+  const id = 'g' + Math.random().toString(36).slice(2);
+  setTimeout(() => { const e = document.getElementById(id); if (e) e.onclick = () => gameSheet(g); });
+  const right = played(g) ? `<div class="res" style="color:${color(resClass(g))}">${esc(g.mpH)}<br>${esc(g.mpG)}</div>`
+    : verlegt(g) ? `<div class="tag" style="color:var(--draw)">VERLEGT</div>` : `<div class="tag">${ours(g.heim) ? 'HEIM' : 'AUSW.'}</div>`;
+  return `<div class="card game" id="${id}" style="cursor:pointer"><div class="top">${esc(day(g))} · ${esc(g.liga)}${g.st ? ' · ' + esc(g.st) + '. Spieltag' : ''}</div>
+    <div class="line"><div class="names"><div class="${ours(g.heim) ? 'ours' : ''}">${esc(g.heim)}</div><div class="${ours(g.gast) ? 'ours' : ''}">${esc(g.gast)}</div></div>${right}</div></div>`;
+}
+function table(headCols, rows, hl, click) {
+  const id = 't' + Math.random().toString(36).slice(2);
+  if (click) setTimeout(() => document.querySelectorAll('#' + id + ' tr[data-i]').forEach(tr => tr.onclick = () => click(+tr.dataset.i)));
+  return `<div class="tbl"><table id="${id}"><tr>${headCols.map((h, i) => `<th class="${i === 1 ? 'l' : ''}">${esc(h)}</th>`).join('')}</tr>` +
+    rows.map((r, i) => `<tr data-i="${i}" class="${hl && hl(i) ? 'hl' : ''} ${click ? 'click' : ''}">${r.map((c, k) => `<td class="${k === 1 ? 'l' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('') + '</table></div>';
+}
+const tabelle = t => table(['Pl', 'Mannschaft', 'Sp', 'TP', 'MP', 'Heim', 'Ausw.'], t.map(r => [r.platz, r.team, r.sp, r.tp, r.mp, r.heim, r.ausw]), i => ours(t[i].team));
+const mapsUrl = q => 'https://maps.apple.com/?q=' + encodeURIComponent(q);
+function navTo(team) {
+  const b = S.bahnFor(team);
+  location.href = mapsUrl(b ? `${b.name}, ${b.adr}` : team.replace(/\s+G?\d+$/, '') + ' Kegelbahn');
+}
+
+// ------------------------------------------------------------ Kalender (.ics)
+function ics(games) {
+  const p = n => String(n).padStart(2, '0');
+  const f = t => { const d = new Date(t); return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + '00Z'; };
+  const e = s => String(s).replace(/[,;\\]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  let out = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//GW Kegelclub//DE\r\nCALSCALE:GREGORIAN\r\n';
+  games.forEach(g => {
+    const b = S.bahnFor(g.heim);
+    out += 'BEGIN:VEVENT\r\nUID:gw-' + e(g.liga).replace(/\W/g, '') + '-' + g.nr + '@gwkegelclub\r\nDTSTAMP:' + f(Date.now()) +
+      '\r\nDTSTART:' + f(g.time) + '\r\nDTEND:' + f(g.time + 4 * 3600000) + '\r\nSUMMARY:' + e('🎳 ' + g.heim + ' – ' + g.gast) +
+      '\r\nLOCATION:' + e(b ? b.name + ', ' + b.adr : '') + '\r\nDESCRIPTION:' + e(g.liga + ', ' + g.st + '. Spieltag\n' + APP.name) + '\r\nEND:VEVENT\r\n';
+  });
+  out += 'END:VCALENDAR\r\n';
+  const a = document.createElement('a');
+  a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(out);
+  a.download = games.length === 1 ? 'Kegelspiel.ics' : 'Kegelspiele.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ------------------------------------------------------------ Bottom-Sheet
+function sheet(title, text, buttons) {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="sheet"><h3>${esc(title)}</h3><pre>${esc(text)}</pre>${buttons.map((b, i) => `<button data-i="${i}">${esc(b[0])}</button>`).join('')}<button class="close">Schließen</button></div>`;
+  m.onclick = ev => { if (ev.target === m || ev.target.classList.contains('close')) m.remove(); };
+  m.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { m.remove(); buttons[+b.dataset.i][1](); });
+  document.body.appendChild(m);
+}
+function gameText(g) {
+  let t = `${g.heim} – ${g.gast}\n${day(g)}\n${g.liga}${g.st ? ' · ' + g.st + '. Spieltag' : ''}`;
+  if (played(g)) t += `\n\nErgebnis: ${g.mpH} : ${g.mpG} (Mannschaftspunkte)`;
+  else if (verlegt(g)) t += `\n\n⚠️ Spiel wurde verlegt – neuen Termin auf der Website prüfen.`;
+  const b = S.bahnFor(g.heim); if (b) t += `\n\n📍 ${b.name}\n${b.adr}`;
+  return t;
+}
+function gameSheet(g) {
+  const btn = [];
+  if (!played(g) && !verlegt(g) && g.time > Date.now()) btn.push(['📅 In den Kalender', () => ics([g])]);
+  btn.push(['📍 Zur Kegelbahn navigieren', () => navTo(g.heim)]);
+  btn.push(['📤 Teilen (z. B. WhatsApp)', () => share('🎳 ' + gameText(g) + '\n\n' + APP.name)]);
+  btn.push(['🌐 Spielbericht auf der Website', () => window.open(APP.web, '_blank')]);
+  sheet(played(g) ? 'Ergebnis' : 'Spiel', gameText(g), btn);
+}
+function share(text) {
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else navigator.clipboard?.writeText(text).then(() => alert('Text kopiert'));
+}
+
+// ------------------------------------------------------------ Seiten
+const pages = {
+  '': () => {
+    head('EC Grün-Weiß', 'Kegelclub Niederwinkling', false);
+    const now = Date.now(), g = S.games();
+    const next = g.filter(x => !played(x) && x.time > now - 4 * 3600000).slice(0, 4);
+    const last = g.filter(played).sort((a, b) => b.time - a.time).slice(0, 4);
+    let h = `<img class="logo" src="img/logo.png" alt="Logo"><div class="stand">Datenstand: ${standText()}</div>`;
+    if (next.length) h += '<h2>🎳 Nächste Spiele</h2>' + next.map(gameCard).join('');
+    if (last.length) h += '<h2>✅ Letzte Ergebnisse</h2>' + last.map(gameCard).join('');
+    h += `<h2>👥 Unsere ${S.teams.length} Mannschaften</h2>`;
+    S.teams.forEach((t, i) => {
+      const nx = t.games.find(x => !played(x) && x.time > now - 4 * 3600000);
+      const id = 'tm' + i;
+      setTimeout(() => $('#' + id).onclick = () => go('#team/' + i));
+      h += `<div class="row" id="${id}"><div class="pl">${t.row.platz}.</div><div class="tx"><b>${esc(t.label)}</b>
+        <span>${esc(t.league.short)}\n${t.row.sp} Spiele · TP ${esc(t.row.tp)} · MP ${esc(t.row.mp)}</span>
+        ${nx ? `<span style="color:var(--green);display:block">Nächstes: ${esc(nx.wd)} ${esc(nx.datum.slice(0, 6))} ${ours(nx.heim) ? 'gegen ' + esc(nx.gast) : 'bei ' + esc(nx.heim)}</span>` : ''}</div><div class="ar">›</div></div>`;
+    });
+    h += '<h2>Übersicht</h2>' +
+      row('📊', 'Tabellen', 'alle Ligen unserer Mannschaften', () => go('#tabellen')) +
+      row('📅', 'Spielplan & Kalender', 'alle Spiele – auch in den iPhone-Kalender', () => go('#spielplan')) +
+      row('🏅', 'Spieler & Schnittliste', 'Vereins-Schnittliste mit allen Spielern', () => go('#spieler')) +
+      row('📍', 'Spielorte', 'Heimbahn und alle Bahnen mit Navigation', () => go('#orte')) +
+      row('🌐', 'Live-Website (BSKV)', 'aktuelle Ergebnisse, Live-Ticker, Spielberichte', () => window.open(APP.web, '_blank')) +
+      `<p class="note">Inoffizielle Vereins-App · Daten: BSKV-Ergebnisdienst (Sportwinner). Für ganz aktuelle Ergebnisse die Live-Website öffnen.</p>`;
+    return h;
+  },
+  team: i => {
+    const t = S.teams[+i]; if (!t) return pages['']();
+    head(t.label, t.league.short, true);
+    let h = `<div class="card">${esc(t.name)}<br><span class="muted">${esc(t.league.name)}</span><br><br>Platz ${t.row.platz} von ${t.league.tabelle.length} · ${t.row.sp} Spiele<br>
+      Tabellenpunkte ${esc(t.row.tp)} · Mannschaftspunkte ${esc(t.row.mp)}<br>Heim ${esc(t.row.heim)} · Auswärts ${esc(t.row.ausw)}</div>`;
+    h += '<h2>📊 Tabelle</h2>' + tabelle(t.league.tabelle);
+    const gs = [...t.games].sort((a, b) => a.time - b.time);
+    h += `<h2>📅 Spiele (${gs.length})</h2>`;
+    if (!gs.length) h += `<p class="note">Spielplan für diese Liga ist im eingebauten Stand noch nicht enthalten – bitte die Live-Website nutzen.</p>` + row('🌐', 'Live-Website öffnen', 'bskv.sportwinner.de', () => window.open(APP.web, '_blank'));
+    else {
+      const p = gs.filter(played); let w = 0, l = 0;
+      p.forEach(g => { const c = resClass(g); if (c === 'win') w++; if (c === 'loss') l++; });
+      h += `<p class="note">Bilanz: ${w} Siege · ${p.length - w - l} Unentschieden · ${l} Niederlagen</p>` + gs.map(gameCard).join('');
+    }
+    const b = S.bahnFor(t.name);
+    if (b) h += '<h2>🏠 Heimbahn</h2>' + row('🎳', b.name, `${b.adr}\n${b.tag}, ${b.zeit} Uhr · Bahn ${b.bahn}`, () => navTo(t.name));
+    return h;
+  },
+  tabellen: () => {
+    head('Tabellen', 'Grün-Weiß Niederwinkling', true);
+    return S.leagues.map(l => `<h2>📊 ${esc(l.name)}</h2>` + tabelle(l.tabelle)).join('') +
+      `<p class="note">Pl = Platz · Sp = Spiele · TP = Tabellenpunkte · MP = Mannschaftspunkte · Heim/Ausw. = TP daheim/auswärts. Unsere Mannschaften sind grün hinterlegt.</p>`;
+  },
+  spielplan: () => {
+    head('Spielplan & Kalender', 'Grün-Weiß Niederwinkling', true);
+    const f = window._f || { team: '', kommend: true }; window._f = f;
+    const now = Date.now();
+    let gs = f.team ? S.teams.find(t => t.name === f.team).games.slice().sort((a, b) => a.time - b.time) : S.games();
+    if (f.kommend) gs = gs.filter(g => !played(g) && g.time > now - 4 * 3600000);
+    const chip = (label, on, fn) => { const id = 'c' + Math.random().toString(36).slice(2); setTimeout(() => $('#' + id).onclick = () => { fn(); render(); }); return `<button class="chip ${on ? 'on' : ''}" id="${id}">${esc(label)}</button>`; };
+    let h = '<div class="chips">' + chip('Kommende', f.kommend, () => f.kommend = true) + chip('Alle Spiele', !f.kommend, () => f.kommend = false) + '</div>';
+    h += '<div class="chips">' + chip('Alle', !f.team, () => f.team = '') + S.teams.map(t => chip(t.label, f.team === t.name, () => f.team = t.name)).join('') + '</div>';
+    const miss = S.teams.filter(t => !t.games.length);
+    if (miss.length) h += `<p class="note">ℹ️ Spielplan im eingebauten Stand noch nicht enthalten für: ${esc(miss.map(t => t.label).join(', '))} – siehe Live-Website.</p>`;
+    const cal = gs.filter(g => !played(g) && !verlegt(g) && g.time > now);
+    if (cal.length) h += row('🗓', `${cal.length} Spiele in den Kalender`, 'lädt eine Kalenderdatei – dann „Alle hinzufügen“ tippen', () => ics(cal));
+    if (!gs.length) h += `<p class="note">${f.kommend ? 'Keine anstehenden Spiele.' : 'Keine Spiele gefunden.'}</p>`;
+    const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    let month = '';
+    gs.forEach(g => { const p = g.datum.split('.'); const m = p.length === 3 ? MON[+p[1] - 1] + ' ' + p[2] : ''; if (m !== month) { month = m; h += `<h2>${m}</h2>`; } h += gameCard(g); });
+    return h + '<p class="note">Spiel antippen → Kalender, Navigation zur Bahn, Teilen.</p>';
+  },
+  spieler: () => {
+    head('Spieler & Schnittliste', 'Grün-Weiß Niederwinkling', true);
+    const c = [...S.club].sort((a, b) => b.avg - a.avg);
+    if (!c.length) return '<p class="note">Keine Schnittliste vorhanden.</p>';
+    let h = `<h2>🏅 Vereins-Schnittliste (${c.length} Spieler)</h2>` +
+      table(['#', 'Spieler', 'Sp', '∅', 'MP', 'Best'], c.map((p, i) => [i + 1, p.name, p.sp, avg(p.avg), p.mp, p.best]), null, i => {
+        const p = c[i];
+        const t = (p.kl ? `Altersklasse: ${p.kl}\n\n` : '') + `Gesamt:    ${p.sp} Spiele · ∅ ${avg(p.avg)} · ${p.mp} MP\nHeim:      ${p.hSp} Spiele · ∅ ${p.hAvg} · ${p.hMp} MP\nAuswärts:  ${p.aSp} Spiele · ∅ ${p.aAvg} · ${p.aMp} MP\nBestleistung: ${p.best} Kegel`;
+        sheet(p.name, t, [['📤 Teilen', () => share('🎳 ' + p.name + ' – Grün-Weiß Niederwinkling\n\n' + t)]]);
+      }) + '<p class="note">Sortiert nach Schnitt (∅ Kegel pro Spiel). Spieler antippen → Details.</p>';
+    const best = c.reduce((a, b) => (num(b.best) || 0) > (num(a.best) || 0) ? b : a);
+    const most = c.reduce((a, b) => b.sp > a.sp ? b : a);
+    const mp = c.reduce((a, b) => (num(b.mp) || 0) > (num(a.mp) || 0) ? b : a);
+    h += `<h2>📈 Bestwerte</h2><div class="card">🥇 Bestes Einzelergebnis: ${esc(best.best)} Kegel – ${esc(best.name)}</div>
+      <div class="card">💪 Meiste Einsätze: ${most.sp} Spiele – ${esc(most.name)}</div>
+      <div class="card">🎯 Meiste Mannschaftspunkte: ${esc(mp.mp)} MP – ${esc(mp.name)}</div>`;
+    return h;
+  },
+  orte: () => {
+    head('Spielorte', 'Kegelbahnen', true);
+    const all = S.leagues.flatMap(l => l.bahnen);
+    const home = all.find(b => ours(b.team));
+    let h = '<h2>🏠 Unsere Heimbahn</h2>' + (home
+      ? row('🎳', home.name, `${home.adr}\n${home.kontakt.join(' · ')}\n${home.tag}, ${home.zeit} Uhr · Bahn ${home.bahn}`, () => location.href = mapsUrl(home.name + ', ' + home.adr))
+      : row('🎳', 'Gasthaus zum Heinerl', 'Bayerwald Straße 2, 94559 Niederwinkling', () => location.href = mapsUrl('Gasthaus zum Heinerl, Bayerwald Straße 2, 94559 Niederwinkling')));
+    const groups = {};
+    all.filter(b => !ours(b.team)).forEach(b => (groups[b.name + '|' + b.adr] = groups[b.name + '|' + b.adr] || []).push(b));
+    const list = Object.values(groups).sort((a, b) => a[0].adr.split(', ').pop().localeCompare(b[0].adr.split(', ').pop()));
+    if (list.length) h += `<h2>🚌 Bahnen der Gegner (${list.length})</h2>` + list.map(g => row('📍', g[0].name,
+      `${g[0].adr}\n${g.map(b => `${b.team}: ${b.tag}, ${b.zeit} Uhr · Bahn ${b.bahn}`).join('\n')}`, () => location.href = mapsUrl(g[0].name + ', ' + g[0].adr))).join('');
+    return h + '<p class="note">Antippen öffnet Apple Karten mit Navigation. Bahnen der 2. Mannschaft und der G-Teams sind im eingebauten Stand noch nicht enthalten.</p>';
+  },
+  info: () => {
+    head('Info & Wiki', 'Grün-Weiß Niederwinkling', true);
+    return `<img class="logo" src="img/logo.png" alt="Logo">
+      <h2>Über die App</h2><div class="card">App: ${APP.name}<br>Version: ${APP.version} (iPhone)<br>Stand: ${APP.date}<br>Ersteller: ${APP.author}<br>
+        Programmiert: mit Claude (Anthropic)<br>Daten: BSKV-Ergebnisdienst (bskv.sportwinner.de)<br>Datenstand: ${standText()}</div>
+      <div class="card">Inoffizielle Vereins-App. Die Daten stammen aus dem Ergebnisdienst des Bayerischen Sportkegler- und Bowlingverbands. Für ganz aktuelle Ergebnisse und Live-Ticker gibt es auf der Startseite den Knopf zur Live-Website.</div>
+      <h2>Aufs iPhone holen</h2><div class="card">In Safari unten auf <b>Teilen</b> (Quadrat mit Pfeil) tippen → <b>„Zum Home-Bildschirm“</b> → <b>Hinzufügen</b>. Dann liegt „GW Kegelclub“ mit Vereinslogo wie eine App auf dem Home-Bildschirm.</div>
+      <h2>📖 Wiki: Grün-Weiß Niederwinkling</h2><div class="card">Der EC Grün-Weiß Kegelclub Niederwinkling wurde 1978 gegründet („EST. 1978“ im Logo). Vereinsfarben sind Grün und Weiß. Der Club spielt im Bayerischen Sportkegler- und Bowlingverband (BSKV), Bezirk Niederbayern, Kreis Donau. Heimbahn ist das Gasthaus zum Heinerl (Bayerwald Straße 2, Niederwinkling), gespielt wird samstags um 14 Uhr auf den Bahnen 1–4.<br><br>
+        Mannschaften 2026/27: 1. Mannschaft (Männer Bezirksliga Donau), 2. Mannschaft (Männer Kreisklasse) sowie die gemischten Mannschaften G1 und G2 (Männer Kreisklasse B).</div>
+      <h2>📖 Wiki: Classic-Kegeln kurz erklärt</h2><div class="card">Gespielt wird auf Bahnen mit 9 Kegeln.<br><br>
+        • <b>120 Wurf:</b> je Spieler meist 4 Bahnen à 30 Wurf (15 in die Vollen, 15 Abräumen).<br>
+        • <b>Volle:</b> nach jedem Wurf stehen wieder alle 9 Kegel.<br>
+        • <b>Abräumen:</b> es wird weitergespielt, bis alle Kegel gefallen sind.<br>
+        • <b>Satzpunkte (SP):</b> jede Bahn ist ein Satz – wer mehr Kegel hat, holt ihn.<br>
+        • <b>Mannschaftspunkte (MP):</b> je Duell 1 MP für den Spieler mit mehr Satzpunkten, dazu 2 MP für die Mannschaft mit mehr Gesamtkegeln.<br>
+        • <b>Tabellenpunkte (TP):</b> 2 für Sieg, 1 für Unentschieden, 0 für Niederlage.<br><br>
+        Begriffe: Kegel = Gesamtergebnis · Abr = Abräumen · ∅ = Schnitt pro Spiel · Sen A/B/C = Seniorenklassen · U19/U23 = Jugend/Junioren · G1/G2 = gemischte Mannschaft</div>
+      <p class="note">Genaue Wertungsregeln: Sportordnung von DKBC/BSKV – je nach Liga kann es Abweichungen geben.</p>`;
+  }
+};
+function standText() {
+  if (!S || !S.stand) return '–';
+  const d = new Date(S.stand);
+  return d.toLocaleDateString('de-DE') + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr';
+}
+function render() {
+  if (!S) return;
+  const [p, arg] = location.hash.replace(/^#/, '').split('/');
+  $('#app').innerHTML = (pages[p] || pages[''])(arg);
+}
+window.addEventListener('hashchange', render);
+
+fetch('stand.json?v=' + Date.now()).then(r => r.json()).then(j => { S = parse(j); render(); })
+  .catch(e => { $('#app').innerHTML = `<p class="note">⚠️ Daten konnten nicht geladen werden (${esc(e.message)}).</p>` + row('🌐', 'Live-Website öffnen', 'bskv.sportwinner.de', () => window.open(APP.web, '_blank')); });
+</script>
+</body>
+</html>

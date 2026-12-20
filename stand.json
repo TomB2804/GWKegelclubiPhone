@@ -1,0 +1,1026 @@
+{
+"ok": true,
+"mode": "snapshot",
+"stand": "2026-12-20T14:30:00Z",
+"club": {
+"schnitt": [
+[
+"1",
+"Kammerl, Severin | Männer",
+"Grün Weiß Niederwinkling",
+"9",
+"535,33",
+"7",
+"5",
+"526,2",
+"4",
+"4",
+"546,75",
+"3",
+"570"
+],
+[
+"2",
+"Groitl, Helmut | Sen B m",
+"Grün Weiß Niederwinkling",
+"7",
+"516,86",
+"3",
+"5",
+"508,2",
+"2",
+"2",
+"538,5",
+"1",
+"559"
+],
+[
+"3",
+"Reschwamm, Jacek | Sen A m",
+"Grün Weiß Niederwinkling",
+"5",
+"513,2",
+"2",
+"2",
+"494,5",
+"1",
+"3",
+"525,67",
+"1",
+"541"
+],
+[
+"4",
+"Boot, Manuel | Männer",
+"Grün Weiß Niederwinkling",
+"8",
+"523,63",
+"4",
+"5",
+"524",
+"4",
+"3",
+"523",
+"0",
+"539"
+],
+[
+"5",
+"Kammerl, Benedikt | Männer",
+"Grün Weiß Niederwinkling",
+"9",
+"513,11",
+"8",
+"5",
+"506,6",
+"5",
+"4",
+"521,25",
+"3",
+"600"
+],
+[
+"6",
+"Berndörfler, Pascal | Sen A m",
+"Grün Weiß Niederwinkling",
+"9",
+"513,44",
+"5",
+"5",
+"507,4",
+"3",
+"4",
+"521",
+"2",
+"534"
+],
+[
+"7",
+"Buchta, Armin | Sen A m",
+"Grün Weiß Niederwinkling",
+"9",
+"511,33",
+"5",
+"5",
+"504,8",
+"3",
+"4",
+"519,5",
+"2",
+"547"
+],
+[
+"8",
+"Moser, Reinhard | Sen B m",
+"Grün Weiß Niederwinkling",
+"12",
+"507,42",
+"7",
+"5",
+"496,2",
+"2",
+"7",
+"515,43",
+"5",
+"577"
+],
+[
+"9",
+"Hübscher, Dennis | Männer",
+"Grün Weiß Niederwinkling",
+"9",
+"497,67",
+"2",
+"4",
+"490",
+"0",
+"5",
+"503,8",
+"2",
+"534"
+],
+[
+"10",
+"Fischer, Werner | Sen B m",
+"Grün Weiß Niederwinkling",
+"9",
+"474,89",
+"4",
+"4",
+"453",
+"1",
+"5",
+"492,4",
+"3",
+"531"
+],
+[
+"11",
+"Mehler, Alexander | Männer",
+"Grün Weiß Niederwinkling",
+"8",
+"476,5",
+"3",
+"3",
+"474,33",
+"2",
+"5",
+"477,8",
+"1",
+"528"
+],
+[
+"12",
+"Waas, Richard | Sen A m",
+"Grün Weiß Niederwinkling",
+"10",
+"472,9",
+"5",
+"4",
+"485,5",
+"3",
+"6",
+"464,5",
+"2",
+"512"
+],
+[
+"13",
+"Nadler, Karl | Sen C m",
+"Grün Weiß Niederwinkling",
+"4",
+"467,25",
+"2",
+"1",
+"477",
+"0",
+"3",
+"464",
+"2",
+"486"
+],
+[
+"14",
+"Zitzelsberger, Christian | Männer",
+"Grün Weiß Niederwinkling",
+"4",
+"447",
+"2",
+"2",
+"433,5",
+"1",
+"2",
+"460,5",
+"1",
+"476"
+],
+[
+"15",
+"Edsperger, Katrin | Frauen",
+"Grün Weiß Niederwinkling",
+"8",
+"459,5",
+"3",
+"5",
+"462,2",
+"1",
+"3",
+"455",
+"2",
+"485"
+],
+[
+"16",
+"Simmel, Tanja | Frauen",
+"Grün Weiß Niederwinkling",
+"9",
+"464,56",
+"4",
+"4",
+"485",
+"3",
+"5",
+"448,2",
+"1",
+"502"
+],
+[
+"17",
+"Pasternak, Nicole | Sen A w",
+"Grün Weiß Niederwinkling",
+"9",
+"445,56",
+"3",
+"6",
+"445,17",
+"1,5",
+"3",
+"446,33",
+"1,5",
+"497"
+],
+[
+"18",
+"Waas, Beate | Sen A w",
+"Grün Weiß Niederwinkling",
+"7",
+"444",
+"1",
+"2",
+"443",
+"0",
+"5",
+"444,4",
+"1",
+"529"
+],
+[
+"19",
+"Edmeier, Wilhelmine | Sen B w",
+"Grün Weiß Niederwinkling",
+"8",
+"430,88",
+"2",
+"4",
+"438,25",
+"1",
+"4",
+"423,5",
+"1",
+"464"
+],
+[
+"20",
+"Schießl, Manfred | Sen B m",
+"Grün Weiß Niederwinkling",
+"3",
+"418",
+"0",
+"1",
+"414",
+"0",
+"2",
+"420",
+"0",
+"446"
+],
+[
+"21",
+"Hauner, Marion | Sen A w",
+"Grün Weiß Niederwinkling",
+"6",
+"427,33",
+"1",
+"4",
+"432,25",
+"1",
+"2",
+"417,5",
+"0",
+"453"
+],
+[
+"22",
+"Berndörfler, Leon | U23 m",
+"Grün Weiß Niederwinkling",
+"3",
+"404,33",
+"0",
+"1",
+"418",
+"0",
+"2",
+"397,5",
+"0",
+"447"
+]
+]
+},
+"leagues": [
+{
+"name": "Männer - Bezirksliga Donau",
+"tabelle": [
+[
+"1",
+"KC Bernried 3 | DON",
+"9",
+"14 - 4",
+"45",
+"4",
+"8 - 0",
+"25",
+"5",
+"6 - 4",
+"20"
+],
+[
+"2",
+"ESV Plattling 2 | DON",
+"8",
+"13 - 3",
+"38",
+"4",
+"7 - 1",
+"21",
+"4",
+"6 - 2",
+"17"
+],
+[
+"3",
+"SpG Thyrnau/Hundsdorf 1 | DON",
+"9",
+"13 - 5",
+"51",
+"5",
+"7 - 3",
+"30",
+"4",
+"6 - 2",
+"21"
+],
+[
+"4",
+"BSG 2000 Passau 1 | DON",
+"8",
+"11 - 5",
+"39",
+"5",
+"8 - 2",
+"27",
+"3",
+"3 - 3",
+"12"
+],
+[
+"5",
+"SKC Stephansposching 2 | DON",
+"9",
+"10 - 8",
+"37",
+"4",
+"6 - 2",
+"20",
+"5",
+"4 - 6",
+"17"
+],
+[
+"6",
+"Grün Weiß Niederwinkling 1 | DON",
+"9",
+"9 - 9",
+"39",
+"5",
+"6 - 4",
+"26",
+"4",
+"3 - 5",
+"13"
+],
+[
+"7",
+"SpG Altenmarkt/Alkofen 1 | DON",
+"9",
+"7 - 11",
+"29",
+"5",
+"4 - 6",
+"17",
+"4",
+"3 - 5",
+"12"
+],
+[
+"8",
+"DJK Passau West 2 | DON",
+"9",
+"5 - 13",
+"29",
+"4",
+"5 - 3",
+"19",
+"5",
+"0 - 10",
+"10"
+],
+[
+"9",
+"Altschaching Deggendorf 2 | DON",
+"9",
+"3 - 15",
+"23",
+"4",
+"3 - 5",
+"13",
+"5",
+"0 - 10",
+"10"
+],
+[
+"10",
+"SKC Eggenfelden 1 | DON",
+"9",
+"3 - 15",
+"22",
+"4",
+"2 - 6",
+"12",
+"5",
+"1 - 9",
+"10"
+]
+],
+"spielplan": [
+[
+"1. Spieltag"
+],
+[
+"2",
+"Sa. 05.12.2026 - 13:00",
+"Grün Weiß Niederwinkling 1",
+"SpG Altenmarkt/Alkofen 1",
+"4 : 4"
+],
+[
+"2. Spieltag"
+],
+[
+"8",
+"Fr. 25.09.2026 - 19:00",
+"SKC Stephansposching 2",
+"Grün Weiß Niederwinkling 1",
+"3 : 5"
+],
+[
+"3. Spieltag"
+],
+[
+"13",
+"Sa. 03.10.2026 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"SKC Eggenfelden 1",
+"7 : 1"
+],
+[
+"4. Spieltag"
+],
+[
+"18",
+"Sa. 10.10.2026 - 10:30",
+"Altschaching Deggendorf 2",
+"Grün Weiß Niederwinkling 1",
+"4 : 4"
+],
+[
+"5. Spieltag"
+],
+[
+"23",
+"Sa. 31.10.2026 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"DJK Passau West 2",
+"8 : 0"
+],
+[
+"6. Spieltag"
+],
+[
+"28",
+"Sa. 07.11.2026 - 16:30",
+"ESV Plattling 2",
+"Grün Weiß Niederwinkling 1",
+"5 : 3"
+],
+[
+"7. Spieltag"
+],
+[
+"33",
+"Sa. 14.11.2026 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"KC Bernried 3",
+"4 : 4"
+],
+[
+"8. Spieltag"
+],
+[
+"36",
+"Sa. 28.11.2026 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"SpG Thyrnau/Hundsdorf 1",
+"3 : 5"
+],
+[
+"9. Spieltag"
+],
+[
+"42",
+"Sa. 12.12.2026 - 15:00",
+"BSG 2000 Passau 1",
+"Grün Weiß Niederwinkling 1",
+"7 : 1"
+],
+[
+"10. Spieltag"
+],
+[
+"47",
+"Sa. 09.01.2027 - 15:30",
+"SpG Altenmarkt/Alkofen 1",
+"Grün Weiß Niederwinkling 1",
+"-- : --"
+],
+[
+"11. Spieltag"
+],
+[
+"53",
+"Sa. 16.01.2027 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"SKC Stephansposching 2",
+"-- : --"
+],
+[
+"12. Spieltag"
+],
+[
+"58",
+"Sa. 23.01.2027 - 15:00",
+"SKC Eggenfelden 1",
+"Grün Weiß Niederwinkling 1",
+"-- : --"
+],
+[
+"13. Spieltag"
+],
+[
+"63",
+"Sa. 27.02.2027 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"Altschaching Deggendorf 2",
+"-- : --"
+],
+[
+"14. Spieltag"
+],
+[
+"68",
+"Sa. 06.03.2027 - 16:30",
+"DJK Passau West 2",
+"Grün Weiß Niederwinkling 1",
+"-- : --"
+],
+[
+"15. Spieltag"
+],
+[
+"73",
+"Sa. 13.03.2027 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"ESV Plattling 2",
+"-- : --"
+],
+[
+"16. Spieltag"
+],
+[
+"78",
+"Sa. 20.03.2027 - 17:00",
+"KC Bernried 3",
+"Grün Weiß Niederwinkling 1",
+"Verlegt"
+],
+[
+"17. Spieltag"
+],
+[
+"81",
+"Sa. 10.04.2027 - 15:00",
+"SpG Thyrnau/Hundsdorf 1",
+"Grün Weiß Niederwinkling 1",
+"-- : --"
+],
+[
+"18. Spieltag"
+],
+[
+"87",
+"Sa. 17.04.2027 - 14:00",
+"Grün Weiß Niederwinkling 1",
+"BSG 2000 Passau 1",
+"-- : --"
+]
+],
+"bahnen": [
+[
+"Altschaching Deggendorf 2"
+],
+[
+"Gasthaus Huber\nSpieltag: Samstag\nSpielzeit: 10:30 Uhr\nSpielt auf Bahn: 1 - 4",
+"Irlbacher Straße 7, 94569 Stephansposching\nTelefon: 09424-8272 / Fax: 09424-949790"
+],
+[
+"BSG 2000 Passau 1"
+],
+[
+"Rudi-Haberger-Kegelhalle\nSpieltag: Samstag\nSpielzeit: 15:00 Uhr\nSpielt auf Bahn: 1 - 4",
+"Kachletstr. 34, 94034 Passau\nTelefon: 0851-52776 / Fax: 0851-753968"
+],
+[
+"DJK Passau West 2"
+],
+[
+"Rudi-Haberger-Kegelhalle\nSpieltag: Samstag\nSpielzeit: 16:30 Uhr\nSpielt auf Bahn: 5 - 8",
+"Kachletstr. 34, 94034 Passau\nTelefon: 0851-52776 / Fax: 0851-753968"
+],
+[
+"ESV Plattling 2"
+],
+[
+"ESV Sportheim\nSpieltag: Samstag\nSpielzeit: 16:30 Uhr\nSpielt auf Bahn: 1 - 4",
+"Enchendorfer Straße 27, 94447 Plattling\nTelefon: 09931-6882 / Fax: 09931-912635"
+],
+[
+"Grün Weiß Niederwinkling 1"
+],
+[
+"Gasthaus zum Heinerl\nSpieltag: Samstag\nSpielzeit: 14:00 Uhr\nSpielt auf Bahn: 1 - 4",
+"Bayerwald Straße 2, 94559 Niederwinkling\nTelefon: 09962-561"
+],
+[
+"KC Bernried 3"
+],
+[
+"Gasthof Bernrieder Hof\nSpieltag: Samstag\nSpielzeit: 17:30 Uhr\nSpielt auf Bahn: 1 - 4",
+"Bogenerstraße 9, 94505 Bernried\nTelefon: 09905-74090"
+],
+[
+"SKC Eggenfelden 1"
+],
+[
+"Kegelcenter Lettl Eggenfelden\nSpieltag: Samstag\nSpielzeit: 15:00 Uhr\nSpielt auf Bahn: 1 - 4",
+"Lauterbachstr. 47, 84307 Eggenfelden\nTelefon: 08721-91121"
+],
+[
+"SKC Stephansposching 2"
+],
+[
+"Gasthaus Huber\nSpieltag: Freitag\nSpielzeit: 19:00 Uhr\nSpielt auf Bahn: 1 - 4",
+"Irlbacher Straße 7, 94569 Stephansposching\nTelefon: 09424-8272 / Fax: 09424-949790"
+],
+[
+"SpG Altenmarkt/Alkofen 1"
+],
+[
+"TSV Altenmarkt\nSpieltag: Samstag\nSpielzeit: 15:30 Uhr\nSpielt auf Bahn: 1 - 4",
+"Wallerdorferstr. 32, 94486 Osterhofen\nTelefon: 09932-9549246"
+],
+[
+"SpG Thyrnau/Hundsdorf 1"
+],
+[
+"Arena Kegelstüberl\nSpieltag: Samstag\nSpielzeit: 15:00 Uhr\nSpielt auf Bahn: 1 - 4",
+"Hundsdorf 17, 94136 Tyrnau\nTelefon: 08501-1351"
+]
+]
+},
+{
+"name": "Männer - Kreisklasse",
+"tabelle": [
+[
+"1",
+"Aufw.Donaup.Straubing G1 | DON",
+"9",
+"17 - 1",
+"47",
+"4",
+"7 - 1",
+"20",
+"5",
+"10 - 0",
+"27"
+],
+[
+"2",
+"SKC 77 Neuhausen G1 | DON",
+"9",
+"16 - 2",
+"42",
+"4",
+"7 - 1",
+"17",
+"5",
+"9 - 1",
+"25"
+],
+[
+"3",
+"DJK Aigen 1 | DON",
+"9",
+"11 - 7",
+"32",
+"4",
+"8 - 0",
+"21",
+"5",
+"3 - 7",
+"11"
+],
+[
+"4",
+"SKC Landau G1 | DON",
+"9",
+"10 - 8",
+"30",
+"5",
+"8 - 2",
+"20",
+"4",
+"2 - 6",
+"10"
+],
+[
+"5",
+"SpG Thyrnau/Hundsdorf G1 | DON",
+"9",
+"8 - 10",
+"26",
+"5",
+"8 - 2",
+"22",
+"4",
+"0 - 8",
+"4"
+],
+[
+"6",
+"SKK Grenzland Zwiesel G1 | DON",
+"9",
+"8 - 10",
+"25",
+"5",
+"6 - 4",
+"17",
+"4",
+"2 - 6",
+"8"
+],
+[
+"7",
+"KC Bernried 4 | DON",
+"9",
+"6 - 12",
+"22",
+"5",
+"4 - 6",
+"13",
+"4",
+"2 - 6",
+"9"
+],
+[
+"8",
+"Grün Weiß Niederwinkling 2 | DON",
+"9",
+"6 - 12",
+"18",
+"4",
+"4 - 4",
+"8",
+"5",
+"2 - 8",
+"10"
+],
+[
+"9",
+"SV Huldsessen G1 | DON",
+"9",
+"4 - 14",
+"14",
+"4",
+"4 - 4",
+"11",
+"5",
+"0 - 10",
+"3"
+],
+[
+"10",
+"Keglerfreunde Sand G1 | DON",
+"9",
+"4 - 14",
+"14",
+"5",
+"4 - 6",
+"11",
+"4",
+"0 - 8",
+"3"
+]
+]
+},
+{
+"name": "Männer - Kreisklasse B",
+"tabelle": [
+[
+"1",
+"Blau Weiß Hofdorf G1 | DON",
+"11",
+"16 - 6",
+"43,5",
+"5",
+"10 - 0",
+"26,5",
+"6",
+"6 - 6",
+"17"
+],
+[
+"2",
+"SKC Landau G2 | DON",
+"11",
+"16 - 6",
+"42",
+"6",
+"10 - 2",
+"25",
+"5",
+"6 - 4",
+"17"
+],
+[
+"3",
+"KC Bernried G1 | DON",
+"11",
+"14 - 8",
+"37",
+"5",
+"8 - 2",
+"20",
+"6",
+"6 - 6",
+"17"
+],
+[
+"4",
+"ESV Plattling G1 | DON",
+"11",
+"12 - 10",
+"33,5",
+"6",
+"8 - 4",
+"19",
+"5",
+"4 - 6",
+"14,5"
+],
+[
+"5",
+"Grün Weiß Niederwinkling G2 | DON",
+"11",
+"12 - 10",
+"31",
+"5",
+"10 - 0",
+"22",
+"6",
+"2 - 10",
+"9"
+],
+[
+"6",
+"Bavaria Mitterharthausen G2 | DON",
+"11",
+"10 - 12",
+"36",
+"6",
+"8 - 4",
+"27",
+"5",
+"2 - 8",
+"9"
+],
+[
+"7",
+"SKC 77 Neuhausen G2 | DON",
+"11",
+"10 - 12",
+"31",
+"5",
+"6 - 4",
+"16",
+"6",
+"4 - 8",
+"15"
+],
+[
+"8",
+"BSG 2000 Passau G2 | DON",
+"10",
+"9 - 11",
+"28",
+"5",
+"7 - 3",
+"20",
+"5",
+"2 - 8",
+"8"
+],
+[
+"9",
+"BSG 2000 Passau G1 | DON",
+"11",
+"9 - 13",
+"29",
+"6",
+"6 - 6",
+"18",
+"5",
+"3 - 7",
+"11"
+],
+[
+"10",
+"DJK Passau West G1 | DON",
+"11",
+"8 - 14",
+"26",
+"5",
+"4 - 6",
+"14",
+"6",
+"4 - 8",
+"12"
+],
+[
+"11",
+"Grün Weiß Niederwinkling G1 | DON",
+"10",
+"7 - 13",
+"25",
+"6",
+"3 - 9",
+"12,5",
+"4",
+"4 - 4",
+"12,5"
+],
+[
+"12",
+"Altschaching Deggendorf G1 | DON",
+"11",
+"7 - 15",
+"28",
+"5",
+"4 - 6",
+"16",
+"6",
+"3 - 9",
+"12"
+]
+]
+}
+]
+}
