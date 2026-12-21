@@ -248,7 +248,9 @@ const pages = {
       row('🏅', 'Spieler & Schnittliste', 'Vereins-Schnittliste mit allen Spielern', () => go('#spieler')) +
       row('📍', 'Spielorte', 'Heimbahn und alle Bahnen mit Navigation', () => go('#orte')) +
       row('🌐', 'Live-Website (BSKV)', 'aktuelle Ergebnisse, Live-Ticker, Spielberichte', () => window.open(APP.web, '_blank')) +
-      `<p class="note">Inoffizielle Vereins-App · Daten: BSKV-Ergebnisdienst (Sportwinner). Für ganz aktuelle Ergebnisse die Live-Website öffnen.</p>`;
+      row('↻', 'Daten jetzt aktualisieren', 'auf GitHub „Run workflow“ tippen, nach ca. 5 Min. hier neu laden', () => window.open('https://github.com/TomB2804/GWKegelclubiPhone/actions/workflows/daten.yml', '_blank')) +
+      row('🔄', 'Seite neu laden', 'holt den neuesten Datenstand', () => location.reload()) +
+      `<p class="note">Inoffizielle Vereins-App · Daten: BSKV-Ergebnisdienst (Sportwinner). Die Daten werden alle 3 Stunden automatisch aktualisiert.</p>`;
     return h;
   },
   team: i => {
@@ -323,14 +325,14 @@ const pages = {
     const list = Object.values(groups).sort((a, b) => a[0].adr.split(', ').pop().localeCompare(b[0].adr.split(', ').pop()));
     if (list.length) h += `<h2>🚌 Bahnen der Gegner (${list.length})</h2>` + list.map(g => row('📍', g[0].name,
       `${g[0].adr}\n${g.map(b => `${b.team}: ${b.tag}, ${b.zeit} Uhr · Bahn ${b.bahn}`).join('\n')}`, () => location.href = mapsUrl(g[0].name + ', ' + g[0].adr))).join('');
-    return h + '<p class="note">Antippen öffnet Apple Karten mit Navigation. Bahnen der 2. Mannschaft und der G-Teams sind im eingebauten Stand noch nicht enthalten.</p>';
+    return h + '<p class="note">Antippen öffnet Apple Karten mit Navigation.</p>';
   },
   info: () => {
     head('Info & Wiki', 'Grün-Weiß Niederwinkling', true);
     return `<img class="logo" src="img/logo.png" alt="Logo">
       <h2>Über die App</h2><div class="card">App: ${APP.name}<br>Version: ${APP.version} (iPhone)<br>Stand: ${APP.date}<br>Ersteller: ${APP.author}<br>
         Programmiert: mit Claude (Anthropic)<br>Daten: BSKV-Ergebnisdienst (bskv.sportwinner.de)<br>Datenstand: ${standText()}</div>
-      <div class="card">Inoffizielle Vereins-App. Die Daten stammen aus dem Ergebnisdienst des Bayerischen Sportkegler- und Bowlingverbands. Für ganz aktuelle Ergebnisse und Live-Ticker gibt es auf der Startseite den Knopf zur Live-Website.</div>
+      <div class="card">Inoffizielle Vereins-App. Die Daten stammen aus dem Ergebnisdienst des Bayerischen Sportkegler- und Bowlingverbands. Die Daten werden alle 3 Stunden automatisch von der BSKV-Seite geholt; über „Daten jetzt aktualisieren“ geht's auch sofort. Für Live-Ticker gibt es den Knopf zur Live-Website.</div>
       <h2>Aufs iPhone holen</h2><div class="card">In Safari unten auf <b>Teilen</b> (Quadrat mit Pfeil) tippen → <b>„Zum Home-Bildschirm“</b> → <b>Hinzufügen</b>. Dann liegt „GW Kegelclub“ mit Vereinslogo wie eine App auf dem Home-Bildschirm.</div>
       <h2>📖 Wiki: Grün-Weiß Niederwinkling</h2><div class="card">Der EC Grün-Weiß Kegelclub Niederwinkling wurde 1978 gegründet („EST. 1978“ im Logo). Vereinsfarben sind Grün und Weiß. Der Club spielt im Bayerischen Sportkegler- und Bowlingverband (BSKV), Bezirk Niederbayern, Kreis Donau. Heimbahn ist das Gasthaus zum Heinerl (Bayerwald Straße 2, Niederwinkling), gespielt wird samstags um 14 Uhr auf den Bahnen 1–4.<br><br>
         Mannschaften 2026/27: 1. Mannschaft (Männer Bezirksliga Donau), 2. Mannschaft (Männer Kreisklasse) sowie die gemischten Mannschaften G1 und G2 (Männer Kreisklasse B).</div>
