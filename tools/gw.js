@@ -14,9 +14,31 @@
   function allLinks() { return Array.prototype.slice.call(document.querySelectorAll('a')); }
   // Eintrag in einem aufgeklappten Menü (Link in einer Liste, die selbst in einem Listenpunkt steckt)
   function isItem(a) { var ul = a.closest('ul'); return !!(ul && ul.parentElement && ul.parentElement.closest('li')); }
-  function item(text) {
+  function toggles() {
+    return allLinks().filter(function (a) { return !isItem(a) && a.closest('nav, .navbar') && a.parentElement && a.parentElement.tagName === 'LI'; });
+  }
+  function findItem(text) {
     var t = low(text);
     return allLinks().filter(function (a) { return isItem(a) && low(a.textContent) === t; })[0] || null;
+  }
+  // Menüs werden von der Seite erst beim Aufklappen gefüllt: nötigenfalls jedes Menü kurz öffnen
+  async function item(text) {
+    var a = findItem(text);
+    if (a) return a;
+    var tg = toggles();
+    for (var i = 0; i < tg.length; i++) {
+      tg[i].click();
+      await sleep(400);
+      a = findItem(text);
+      if (a) return a;
+      tg[i].click();
+      await sleep(150);
+    }
+    return null;
+  }
+  async function openAllMenus() {
+    var tg = toggles();
+    for (var i = 0; i < tg.length; i++) { tg[i].click(); await sleep(400); tg[i].click(); await sleep(150); }
   }
   function toggleTexts() {
     return allLinks().filter(function (a) { return !isItem(a) && a.closest('nav, .navbar'); })
@@ -130,17 +152,17 @@
 
   async function scrapeLeague(name) {
     var L = { name: name };
-    var a = item(name);
+    var a = await item(name);
     if (!a) return null;
     await clickAndWait(a, function () { return hasToggle(name) && topTables().some(function (t) { return head(t).indexOf('tabelle') >= 0; }); });
     var o = overview();
     L.tabelle = o.tabelle; L.best = o.best; L.rekord = o.rekord; L.schnitt = o.schnitt; L.aktuell = o.aktuell;
-    var sp = item('Spielplan');
+    var sp = await item('Spielplan');
     if (sp && await clickAndWait(sp, function () { return hasToggle('Spielplan') && topTables().some(function (t) { return head(t).indexOf('nr.') === 0; }); })) {
       var t = topTables().filter(function (t) { return head(t).indexOf('nr.') === 0; })[0];
       L.spielplan = t ? rows(t) : [];
     }
-    var ba = item('Bahnanlagen');
+    var ba = await item('Bahnanlagen');
     if (ba && await clickAndWait(ba, function () { return hasToggle('Bahnanlagen') && /spielzeit/i.test(document.body.innerText); })) {
       L.bahnen = [];
       topTables().forEach(function (t) { L.bahnen = L.bahnen.concat(rows(t)); });
@@ -158,16 +180,19 @@
       var names = [];
       if (club) {
         res.mode = 'club';
+        await openAllMenus();
         names = leagueItems();
+        if (!names.length) { await sleep(1500); await openAllMenus(); names = leagueItems(); }
       } else {
         // Notweg: über Bezirk Niederbayern → Bezirksligen / Donau
         res.mode = 'region';
-        var nb = item('Niederbayern');
+        var nb = await item('Niederbayern');
         if (nb) await clickAndWait(nb, function () { return hasToggle('Niederbayern'); });
         var all = [];
         for (var k of ['Bezirksligen', 'Donau']) {
-          var b = item(k);
+          var b = await item(k);
           if (b && await clickAndWait(b, function () { return hasToggle(k); })) {
+            await openAllMenus();
             leagueItems().forEach(function (n) { all.push(n); });
           }
         }
@@ -181,13 +206,15 @@
         if (club || mine) res.leagues.push(L);
       }
       if (club) {
-        var s = item('Schnittliste');
+        var s = await item('Schnittliste');
         if (s && await clickAndWait(s, function () { return hasToggle('Schnittliste') && !topTables().some(function (t) { return head(t).indexOf('tabelle') >= 0; }); })) {
           var st = topTables().filter(function (t) { return head(t).indexOf('schnittliste') >= 0; })[0];
           res.club.schnitt = st ? rows(st) : [];
         }
       }
       res.ok = res.leagues.length > 0;
+      if (!res.ok) res.debug = norm((document.querySelector('nav, .navbar') || document.body).innerText).slice(0, 600) + ' || items: ' +
+        allLinks().filter(isItem).map(function (a) { return norm(a.textContent); }).join(' ; ').slice(0, 800);
       if (!res.ok) res.error = 'Keine Ligen gefunden (Modus ' + res.mode + ')';
     } catch (e) {
       res.error = String(e && e.message || e);

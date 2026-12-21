@@ -26,7 +26,7 @@ const leagues = data.leagues || [];
 const teams = leagues.flatMap(l => (l.tabelle || []).filter(r => JSON.stringify(r).includes('Niederwinkling')));
 console.log('Modus', data.mode, '| Ligen', leagues.length, '| eigene Teams', teams.length, '| Fehler', data.error || '-');
 leagues.forEach(l => console.log(' ', l.name, 'Tabelle', (l.tabelle || []).length, 'Spielplan', (l.spielplan || []).length, 'Bahnen', (l.bahnen || []).length));
-if (!data.ok || teams.length === 0) { console.error('Keine brauchbaren Daten – stand.json bleibt unverändert'); process.exit(1); }
+if (!data.ok || teams.length === 0) { console.error('Debug:', data.debug || '-'); console.error('Keine brauchbaren Daten – stand.json bleibt unverändert'); process.exit(1); }
 
 // fehlende Teile aus dem alten Stand übernehmen, damit nichts verloren geht
 const old = JSON.parse(fs.readFileSync('stand.json', 'utf8'));
