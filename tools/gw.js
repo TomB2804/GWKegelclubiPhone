@@ -15,7 +15,8 @@
   // Eintrag in einem aufgeklappten Menü (Link in einer Liste, die selbst in einem Listenpunkt steckt)
   function isItem(a) { var ul = a.closest('ul'); return !!(ul && ul.parentElement && ul.parentElement.closest('li')); }
   function toggles() {
-    return allLinks().filter(function (a) { return !isItem(a) && a.closest('nav, .navbar') && a.parentElement && a.parentElement.tagName === 'LI'; });
+    // nur aufklappbare Menüs mit Text (nicht Home- oder Einstellungs-Symbol)
+    return allLinks().filter(function (a) { return !isItem(a) && a.closest('nav, .navbar') && norm(a.textContent) !== '' && a.parentElement && a.parentElement.tagName === 'LI'; });
   }
   function findItem(text) {
     var t = low(text);
@@ -38,6 +39,7 @@
   }
   async function openAllMenus() {
     var tg = toggles();
+    log('Öffne Menüs: ' + tg.map(function (a) { return norm(a.textContent); }).join(', '));
     for (var i = 0; i < tg.length; i++) { tg[i].click(); await sleep(400); tg[i].click(); await sleep(150); }
   }
   function toggleTexts() {

@@ -17,9 +17,13 @@ await page.goto('https://bskv.sportwinner.de/', { waitUntil: 'networkidle', time
 await page.waitForTimeout(1500);
 await page.evaluate(script);
 
-const json = await Promise.race([result, new Promise(r => setTimeout(() => r(null), 240000))]);
+const json = await Promise.race([result, new Promise(r => setTimeout(() => r(null), 300000))]);
+if (!json) {
+  const nav = await page.evaluate(() => (document.querySelector('nav') || document.body).innerText.slice(0, 500)).catch(e => String(e));
+  console.error('Zeitüberschreitung. Seite zeigt:', nav.replace(/\s+/g, ' '));
+  await browser.close(); process.exit(1);
+}
 await browser.close();
-if (!json) { console.error('Zeitüberschreitung'); process.exit(1); }
 
 const data = JSON.parse(json);
 const leagues = data.leagues || [];
